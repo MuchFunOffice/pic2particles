@@ -6,31 +6,26 @@
 
 /* ═══════════════════════════════════════════
    Glass UI Design System
-   Canonical reference: docs/demo.md
-   Skill enforcement: .claude/skills/glass-ui.md
    ═══════════════════════════════════════════ */
 
 /*
  * Tier 1 — glass-card: primary container
- * Matches docs/demo.md .glass-card exactly,
- * inner-glow alpha reduced for dark backgrounds.
  */
 @utility glass-card {
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(11px);
-  -webkit-backdrop-filter: blur(11px);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.3);
   box-shadow:
     0 8px 32px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 0 20px 10px rgba(255, 255, 255, 0.06);
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1);
   position: relative;
   overflow: hidden;
 }
 
-/* Top rim light — horizontal bright line fading to edges */
+/* Top rim light */
 .glass-card::before {
   content: '';
   position: absolute;
@@ -48,7 +43,7 @@
   z-index: 1;
 }
 
-/* Left edge light — vertical gradient catch */
+/* Left edge light */
 .glass-card::after {
   content: '';
   position: absolute;
@@ -71,16 +66,15 @@
  * Same principles, reduced intensity.
  */
 @utility glass-panel {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow:
     0 4px 16px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
-    inset 0 0 12px 6px rgba(255, 255, 255, 0.03);
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
   position: relative;
   overflow: hidden;
 }
@@ -107,11 +101,11 @@
  * Tier 3 — glass-surface: small elements (HUD, badges, tags)
  */
 @utility glass-surface {
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow:
     0 2px 8px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
@@ -121,16 +115,23 @@
  * Tier 4 — glass-interactive: clickable glass (buttons, selectors)
  */
 @utility glass-interactive {
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
   transition: all 0.2s ease;
+  cursor: pointer;
 }
 .glass-interactive:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
 }
 .glass-interactive:active {
   background: rgba(255, 255, 255, 0.12);

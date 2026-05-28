@@ -7,11 +7,11 @@ import { useImageStore } from "@/stores/image-store";
 import { useParticleStore } from "@/stores/particle-store";
 import { useAnimationStore } from "@/stores/animation-store";
 import { buildParticleGeometry } from "@/lib/three/geometry";
-import { createGlowMaterial, updateGlowUniforms } from "@/lib/three/materials";
+import { createGlowMaterial, updateGlowUniforms, type Uniforms } from "@/lib/three/materials";
 
 export function ParticleSystem() {
   const pointsRef = useRef<THREE.Points>(null);
-  const uniformsRef = useRef<Record<string, THREE.IUniform<number>> | null>(null);
+  const uniformsRef = useRef<Uniforms | null>(null);
   const timeRef = useRef(0);
   const formStartRef = useRef(0);
   const sourceIdRef = useRef<string | null>(null);
@@ -55,7 +55,7 @@ export function ParticleSystem() {
     requestAnimationFrame(() => {
       if (!pointsRef.current) return;
       const oldGeom = pointsRef.current.geometry;
-      pointsRef.current.geometry = buildParticleGeometry(source.pixels, config);
+      pointsRef.current.geometry = buildParticleGeometry(source.pixels, config, source.processedWidth, source.processedHeight);
       if (oldGeom) oldGeom.dispose();
       pointsRef.current.visible = true;
     });
@@ -65,7 +65,7 @@ export function ParticleSystem() {
   useEffect(() => {
     if (!source || !pointsRef.current) return;
     const oldGeom = pointsRef.current.geometry;
-    pointsRef.current.geometry = buildParticleGeometry(source.pixels, config);
+    pointsRef.current.geometry = buildParticleGeometry(source.pixels, config, source.processedWidth, source.processedHeight);
     if (oldGeom) oldGeom.dispose();
   }, [config]);
 
@@ -91,6 +91,10 @@ export function ParticleSystem() {
       preset,
       config.particleShape,
       formProgress,
+      config.lightX,
+      config.lightY,
+      config.lightIntensity,
+      config.ambientLight,
     );
   });
 

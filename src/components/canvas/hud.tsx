@@ -28,7 +28,7 @@ export function Hud() {
   if (!source) return null;
 
   return (
-    <div className="absolute top-4 right-4 glass-surface rounded-lg text-white/60 text-xs px-3 py-1.5 pointer-events-none">
+    <div className="absolute top-4 right-4 glass-surface text-white/80 text-xs h-7 px-3 flex items-center pointer-events-none">
       {source.pixels.length.toLocaleString()} 粒子 · {fps} FPS
     </div>
   );

@@ -41,7 +41,7 @@ export function ExportButton() {
     <button
       onClick={handleExport}
       disabled={!source}
-      className="w-full text-xs py-2 rounded-lg border border-white/10 text-white/50 hover:text-white/80 hover:border-white/20 disabled:opacity-30 transition-colors"
+      className="w-full text-xs h-8 glass-interactive flex items-center justify-center text-white/50 hover:text-white/80 disabled:opacity-30 disabled:pointer-events-none disabled:cursor-not-allowed"
     >
       导出 .p2p
     </button>

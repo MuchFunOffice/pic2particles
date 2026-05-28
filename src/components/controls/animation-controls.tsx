@@ -13,7 +13,7 @@ export function AnimationControls() {
 
   return (
     <div className="space-y-3">
-      <span className="text-xs font-medium text-white/60">动画参数</span>
+      <span className="text-xs font-medium text-white">动画参数</span>
 
       <ControlRow label="动画速度" value={config.speed.toFixed(1)}>
         <Slider
@@ -40,8 +40,8 @@ function ControlRow({ label, value, children }: {
   return (
     <div className="space-y-1">
       <div className="flex justify-between text-[11px]">
-        <span className="text-white/30">{label}</span>
-        <span className="text-white/50 tabular-nums">{value}</span>
+        <span className="text-white/50">{label}</span>
+        <span className="text-white/80 tabular-nums">{value}</span>
       </div>
       {children}
     </div>

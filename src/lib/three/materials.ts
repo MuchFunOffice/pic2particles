@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import type { AnimationPreset, ParticleShape } from "@/types/particle";
 
-type Uniforms = Record<string, THREE.IUniform<number>>;
+export type Uniforms = Record<string, THREE.IUniform<number | THREE.Vector2>>;
 
 const PRESET_MAP: Record<AnimationPreset, number> = {
   static: 0, wave: 1, explode: 2, rotate: 3, breathe: 4, morph: 5,
@@ -20,6 +20,9 @@ export function createGlowMaterial(): { material: THREE.ShaderMaterial; uniforms
     uPreset: { value: 0 },
     uParticleShape: { value: 0 },
     uFormProgress: { value: 0 },
+    uLightDir: { value: new THREE.Vector2(0, 0.5) },
+    uLightIntensity: { value: 0.6 },
+    uAmbientLight: { value: 0.4 },
   };
 
   const material = new THREE.ShaderMaterial({
@@ -44,6 +47,10 @@ export function updateGlowUniforms(
   preset: AnimationPreset,
   shape: ParticleShape,
   formProgress: number,
+  lightX: number,
+  lightY: number,
+  lightIntensity: number,
+  ambientLight: number,
 ) {
   uniforms.uTime.value = time;
   uniforms.uSize.value = size;
@@ -53,6 +60,9 @@ export function updateGlowUniforms(
   uniforms.uPreset.value = PRESET_MAP[preset] ?? 0;
   uniforms.uParticleShape.value = SHAPE_MAP[shape] ?? 0;
   uniforms.uFormProgress.value = formProgress;
+  (uniforms.uLightDir.value as THREE.Vector2).set(lightX, lightY);
+  uniforms.uLightIntensity.value = lightIntensity;
+  uniforms.uAmbientLight.value = ambientLight;
 }
 
 const VERT_GLOW = /* glsl */ `
@@ -132,6 +142,9 @@ varying vec3 vColor;
 varying float vGlow;
 
 uniform float uParticleShape;
+uniform vec2 uLightDir;
+uniform float uLightIntensity;
+uniform float uAmbientLight;
 
 void main() {
   vec2 uv = gl_PointCoord - vec2(0.5);
@@ -146,8 +159,15 @@ void main() {
 
   if (alpha < 0.02) discard;
 
-  // Boost color brightness at center for glow effect
-  vec3 col = vColor * (1.0 + core * 0.5);
+  // Fake normal from point coordinate
+  vec3 normal = vec3(uv * 2.0, sqrt(max(0.0, 1.0 - dot(uv * 2.0, uv * 2.0))));
+
+  // Lighting
+  vec3 lightDir3 = normalize(vec3(uLightDir, 1.0));
+  float diffuse = max(dot(normal, lightDir3), 0.0) * uLightIntensity + uAmbientLight;
+
+  // Apply lighting to color
+  vec3 col = vColor * diffuse * (1.0 + core * 0.5);
   col = clamp(col, 0.0, 1.0);
 
   gl_FragColor = vec4(col, alpha * vGlow);

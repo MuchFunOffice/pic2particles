@@ -10,6 +10,11 @@ export interface ParticleConfig {
   samplingDensity: number;
   backgroundColor: string;
   particleShape: ParticleShape;
+  // Lighting
+  lightX: number;       // -1 to 1
+  lightY: number;       // -1 to 1
+  lightIntensity: number; // 0 to 1
+  ambientLight: number;  // 0 to 1
 }
 
 export type AnimationPreset =

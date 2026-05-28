@@ -20,10 +20,10 @@ export function PresetSelector({
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-white/60">动画预设</span>
+        <span className="text-xs font-medium text-white">动画预设</span>
         <button
           onClick={onTogglePlay}
-          className="text-xs px-3 py-1 rounded-lg border border-white/10 text-white/50 hover:text-white/80 hover:border-white/20 transition-colors"
+          className="text-xs px-2 h-6 glass-interactive flex items-center text-white/50 hover:text-white/80"
         >
           {isPlaying ? "暂停" : "播放"}
         </button>
@@ -33,10 +33,10 @@ export function PresetSelector({
           <button
             key={p.id}
             onClick={() => onPresetChange(p.id as AnimationPreset)}
-            className={`text-xs py-1.5 rounded-lg border transition-all ${
+            className={`text-xs h-7 glass-interactive flex items-center justify-center transition-all ${
               currentPreset === p.id
-                ? "bg-white/10 border-white/20 text-white/90"
-                : "border-white/5 text-white/30 hover:border-white/15 hover:text-white/60"
+                ? "!bg-white/15 !border-white/40 text-white"
+                : "text-white/50 hover:text-white/80"
             }`}
           >
             {p.label}

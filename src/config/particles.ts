@@ -13,4 +13,8 @@ export const DEFAULT_PARTICLE_CONFIG: ParticleConfig = {
   samplingDensity: 0.5,
   backgroundColor: "#000000",
   particleShape: "circle",
+  lightX: 0,
+  lightY: 0.5,
+  lightIntensity: 0.3,
+  ambientLight: 0.05,
 };
